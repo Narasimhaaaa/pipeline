@@ -1,19 +1,24 @@
-pipeline{
-    ageant any
-    stages{
-        stage('build'){
-            step{
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                echo "🔨 Building the application"
                 sh '''
                     mvn clean package
                 '''
             }
-        stage('docker image'){
-            step{
+        }
+
+        stage('Docker Image') {
+            steps {
+                echo "🐳 Building Docker image"
                 sh '''
-                    docker build -t myapp:latest
+                    docker build -t myapp:latest .
                 '''
             }
-        }
         }
     }
 }
